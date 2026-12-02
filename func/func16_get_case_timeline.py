@@ -4,12 +4,12 @@ from datetime import datetime
 
 
 def get_case_timeline(events, case_id):
-    chosen_event_chronologically = []
+    case_events = []
     for event in events:
         if event["case_id"] == case_id:
-            chosen_event_chronologically.append(event)
-    chosen_event_chronologically.sort(key=lambda event: datetime.strptime(event["occurred_on"], "%Y-%m-%d"))
-    return chosen_event_chronologically
+            case_events.append(event)
+    case_events.sort(key=lambda event: datetime.strptime(event["occurred_on"], "%Y-%m-%d"))
+    return case_events
 
 
 if __name__ == "__main__":
