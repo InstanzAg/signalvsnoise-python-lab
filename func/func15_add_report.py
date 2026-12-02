@@ -1,12 +1,14 @@
-import json
-from func.func14_save_reports import load_reports ,save_reports
+from func.func10_ensure_unique_ids import ensure_unique_ids
+from func.func13_load_reports import load_reports
+from func.func14_save_reports import save_reports
+
 
 def add_report(path, new_report):
     reports = load_reports(path)
     reports.append(new_report)
+    ensure_unique_ids(reports)
     save_reports(reports, path)
-    # with open(path , mode="r+", encoding="utf-8") as file:
-        # json.dump(new_report, file)
+
         
 
 if __name__ == "__main__":
