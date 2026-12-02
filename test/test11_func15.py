@@ -13,13 +13,13 @@ with TemporaryDirectory() as temp_dir:
     save_reports(reports, file_path)
     
     try:
-        add_report(file_path,{"id": 2, "category": "accessibility", "status": "open", "affected_count": 0})
+        add_report(file_path,{"id": 2, "category": "accessibility", "status": "open", "affected_count": 99})
     except ValueError:
         pass
     else:
         raise AssertionError("Expected ValueError for duplicate IDs")
     
-    
+    assert load_reports(file_path) == reports
     
     report3 = {"id": 3, "category": "accessibility", "status": "open", "affected_count": 4}
     # print(load_reports(file_path))
