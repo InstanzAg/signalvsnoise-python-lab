@@ -1,10 +1,10 @@
 
 def get_sources_for_claim(claim, sources):
     matching_sources = []
-    if sources:
-        for source in sources:
-            if source["id"] in claim["source_ids"]:
-                matching_sources.append({"id": source["id"], "title": source["title"]})
+    for source in sources:
+        if source["id"] in claim["source_ids"]:
+            matching_sources.append(source)
+    print(matching_sources)
     return matching_sources
 
 if __name__ == "__main__":
@@ -15,7 +15,7 @@ if __name__ == "__main__":
     ]
 
     announcement_claim = {"text": "The entrance was announced.", "source_ids": [10]}
-    opening_claim = {"text": "The entrance was open.", "source_ids": [20, 30]}
+    opening_claim = {"text": "The entrance was open.", "source_ids": [20, 30, 40]}
 
 
     actual = get_sources_for_claim(opening_claim, sources)

@@ -6,9 +6,8 @@ sources = [
     {"id": 30, "title": "Observation note"},
 ]
 
-announcement_claim = {"text": "The entrance was announced.", "source_ids": [10]}
-opening_claim = {"text": "The entrance was open.", "source_ids": [20, 30]}
 
+opening_claim = {"text": "The entrance was open.", "source_ids": [20, 30]}
 
 actual = get_sources_for_claim(opening_claim, sources)
 expected = [
@@ -16,6 +15,19 @@ expected = [
     {"id": 30, "title": "Observation note"},
 ]
 assert actual == expected
+
+
+opening_claim = {"text": "The entrance was open.", "source_ids": [30, 20]}
+
+actual = get_sources_for_claim(opening_claim, sources)
+expected = [
+    {"id": 20, "title": "Photo of the open entrance"},
+    {"id": 30, "title": "Observation note"},
+]
+assert actual == expected
+
+
+announcement_claim = {"text": "The entrance was announced.", "source_ids": [10]}
 
 actual = get_sources_for_claim(announcement_claim, sources)
 expected = [
