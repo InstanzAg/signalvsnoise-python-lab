@@ -4,8 +4,11 @@ def get_sources_for_claim(claim, sources):
     for source in sources:
         if source["id"] in claim["source_ids"]:
             matching_sources.append(source)
-    print(matching_sources)
     return matching_sources
+
+
+
+
 
 if __name__ == "__main__":
     sources = [

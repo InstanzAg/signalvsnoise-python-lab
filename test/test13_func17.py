@@ -41,3 +41,29 @@ empty_id_claim = {"text": "The entrance was open.", "source_ids": []}
 actual = get_sources_for_claim(empty_id_claim, sources)
 expected = []
 assert actual == expected
+
+
+
+sources = [
+    {
+    "id": 20,
+    "title": "Photo of the open entrance",
+    "date": "2026-11-28",
+    "type": "photograph",
+    "verified": False
+    }
+]
+
+empty_id_claim = {"text": "The entrance was open.", "source_ids": [20]}
+
+actual = get_sources_for_claim(empty_id_claim, sources)
+expected = [
+    {
+    "id": 20,
+    "title": "Photo of the open entrance",
+    "date": "2026-11-28",
+    "type": "photograph",
+    "verified": False
+    }
+]
+assert actual == expected
